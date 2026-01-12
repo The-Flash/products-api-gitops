@@ -1,0 +1,4 @@
+resources:
+  - deployment.yaml
+  - ns.yaml
+  - pg.secrets.yaml

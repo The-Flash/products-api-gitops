@@ -1,0 +1,5 @@
+resources:
+  - db.service.yaml
+  - ns.yaml
+  - pg.secrets.yaml
+  - statefulset.yaml

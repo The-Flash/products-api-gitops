@@ -1,0 +1,3 @@
+resources:
+  - ./postgres/base
+  - ./products-api/base

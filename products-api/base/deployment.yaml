@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: products-api
+  name: products-api
+  namespace: products-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: products-api
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: products-api
+    spec:
+      containers:
+      - image: thefl45h/products-api:0.1.0
+        imagePullPolicy: IfNotPresent
+        name: products-api
+        resources:
+          requests:
+            cpu: "700m"
+            memory: "512Mi"
+          limits:
+            cpu: 1
+            memory: 1
+        env:
+          - name: POSTGRES_DB
+            valueFrom:
+              secretKeyRef:
+                name: pg-secrets
+                key: pg-db
+          - name: POSTGRES_USER
+            valueFrom:
+              secretKeyRef:
+                name: pg-secrets
+                key: pg-user
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: pg-secrets
+                key: pg-password
+          - name: PG_PORT
+            valueFrom:
+              secretKeyRef:
+                name: pg-secrets
+                key: pg-port
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: pg-secrets
+                key: database-url
+      restartPolicy: Always

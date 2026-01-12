@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  namespace: db
+  name: postgres
+spec:
+  selector:
+    matchLabels:
+      app: postgres
+  replicas: 3
+  minReadySeconds: 10
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql/data
+    volumeClaimTemplates: 
+      - metadata:
+          name: postgres-data
+        spec:
+          storageClassName: "csi-hostpath-sc"
+          accessMode:
+            - ReadWriteMany
+          resources:
+            requests:
+              storage: 1Gi
