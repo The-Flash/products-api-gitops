@@ -23,13 +23,29 @@ spec:
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
-    volumeClaimTemplates: 
-      - metadata:
-          name: postgres-data
-        spec:
-          storageClassName: "csi-hostpath-sc"
-          accessMode:
-            - ReadWriteMany
-          resources:
-            requests:
-              storage: 1Gi
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: pg-secrets
+                  key: pg-db
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: pg-secrets
+                  key: pg-user
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-secrets
+                  key: pg-password
+  volumeClaimTemplates: 
+    - metadata:
+        name: postgres-data
+      spec:
+        storageClassName: "csi-hostpath-sc"
+        accessModes:
+          - ReadWriteMany
+        resources:
+          requests:
+            storage: 3Gi
